@@ -1,0 +1,40 @@
+# vpn-anthropic-coexist — Clash / MerlinClash 最小增量
+# 合并到现有 clash_config.yaml：proxies/proxy-groups/rules 三段追加
+# 已按本机 RT-BE86U / FortiClient 场景优化：纽约住宅优先，SG datacenter 降权
+
+proxies: [] # 复用现有订阅的 移动-纽约住宅01 / 电信-纽约住宅02r / 移动-AI专用01
+
+proxy-groups:
+  - name: "🤖 Anthropic"
+    type: select
+    proxies:
+      - 移动-纽约住宅01
+      - 电信-纽约住宅02r
+      - 移动-AI专用01
+      - 电信-AI专用02r
+      - DIRECT
+    # 固定单节点，避免 ip-multi-source 15分 抖动
+    # url: http://www.gstatic.com/generate_204
+    # interval: 300
+
+rules:
+  # 必须置顶（在 geosite:cn 之前）
+  - DOMAIN-SUFFIX,anthropic.com,🤖 Anthropic
+  - DOMAIN-SUFFIX,claude.ai,🤖 Anthropic
+  - DOMAIN-SUFFIX,claude.com,🤖 Anthropic
+  - DOMAIN-KEYWORD,anthropic,🤖 Anthropic
+  - DOMAIN-SUFFIX,ipwho.is,DIRECT
+  - DOMAIN-SUFFIX,ipinfo.io,DIRECT
+  - DOMAIN-SUFFIX,ip-api.com,DIRECT
+  # 可选：公司内网直连（按需改）
+  # - DOMAIN-SUFFIX,corp.company.com,DIRECT
+  # - IP-CIDR,10.0.0.0/8,DIRECT
+  # - IP-CIDR,172.16.0.0/12,DIRECT
+
+# dns 建议（与 merlinclash 现有 fake-ip 兼容）
+# dns:
+#   nameserver:
+#     - https://dns.cloudflare.com/dns-query#🤖 Anthropic
+#   nameserver-policy:
+#     "geosite:cn": [119.29.29.29, 223.5.5.5]
+#     "+.anthropic.com": [https://dns.cloudflare.com/dns-query]

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "description": "公司办公网络白名单：匹配则对 ip-datacenter/consistency 降权，避免挂VPN被误判",
+  "allowCidrs": [
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+  ],
+  "allowAsns": [
+    "AS4134",
+    "AS4809",
+    "AS4808",
+    "AS58807"
+  ],
+  "vpnAdapters": [
+    "Fortinet SSL VPN",
+    "Fortinet Virtual Ethernet Adapter",
+    "TAP-Windows Adapter"
+  ],
+  "dnsSplit": {
+    "corporateDomains": ["corp.company.com", "internal.company.com"],
+    "publicDomains": [".anthropic.com", ".claude.ai", "ipwho.is", "ipinfo.io"]
+  }
+}
