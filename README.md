@@ -57,4 +57,6 @@ jffs/merlinclash_patch.sh
 
 ## License
 
-MIT
+[MIT License](LICENSE)
+
+The MIT license covers original scripts, configuration templates and documentation authored for this project. Third-party products, trademarks, software and external documentation remain subject to their own terms.
